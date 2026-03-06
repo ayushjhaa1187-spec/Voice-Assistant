@@ -2,6 +2,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from datetime import datetime, timedelta
 import os
+import pickle
 
 class CalendarAgent:
     def __init__(self):
@@ -9,7 +10,6 @@ class CalendarAgent:
         self.service = None
 
     def _build_service(self):
-        import pickle, os
         from google.auth.transport.requests import Request
         from google_auth_oauthlib.flow import InstalledAppFlow
 

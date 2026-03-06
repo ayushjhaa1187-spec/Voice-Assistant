@@ -1,6 +1,7 @@
 import subprocess
 import platform
 import os
+import shlex
 
 class SystemAgent:
     def execute(self, action: str, **kwargs):
@@ -20,7 +21,7 @@ class SystemAgent:
             if system == "Darwin":  # macOS
                 subprocess.Popen(["open", "-a", app_name])
             elif system == "Windows":
-                subprocess.Popen(["start", app_name], shell=True)
+                os.startfile(app_name)
             elif system == "Linux":
                 subprocess.Popen([app_name]) # Try direct execution
             return f"Opened {app_name}"
@@ -29,7 +30,8 @@ class SystemAgent:
 
     def run_command(self, command: str):
         try:
-            result = subprocess.check_output(command, shell=True, text=True)
+            args = shlex.split(command, posix=(os.name == "posix"))
+            result = subprocess.check_output(args, shell=False, text=True)
             return f"Command output:\n{result}"
         except subprocess.CalledProcessError as e:
             return f"Command failed: {e.output}"
